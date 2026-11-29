@@ -1,6 +1,7 @@
 # LSUS Campus Map
 
-CSC 285 final group project. An interactive Java Swing map for choosing two LSUS landmarks and comparing sample walking routes. Select buildings from the menus or click two map pins in order. The app updates the route highlight and step-by-step directions together.
+
+An interactive Java Swing map for choosing two LSUS landmarks and comparing sample walking routes. Select buildings from the menus or click two map pins in order. The app updates the route highlight and step-by-step directions together.
 
 ![App showing the shortest modeled path to University Center](docs/map-preview.png)
 
