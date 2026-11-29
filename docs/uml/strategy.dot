@@ -1,0 +1,13 @@
+digraph Strategy {
+  graph [rankdir=BT, bgcolor="transparent", pad=0.25, nodesep=0.45, ranksep=0.75]
+  node [shape=record, style=filled, fillcolor="#f5f0fa", color="#584370", fontname="DejaVu Sans"]
+  edge [color="#584370", fontname="DejaVu Sans", fontsize=10]
+  Policy [label="{«interface»\nRouteStrategy|+ cost(walkway: Walkway): long}", fillcolor="#e5d7f6"]
+  Shortest [label="{ShortestWalking|+ cost(walkway: Walkway): long}"]
+  Covered [label="{PreferCovered|+ cost(walkway: Walkway): long}", fillcolor="#fff0cf"]
+  Finder [label="{RouteFinder|- graph: CampusGraph|+ find(start: Place, destination: Place, strategy: RouteStrategy): Optional\<Route\>}"]
+  {rank=same; Shortest; Covered; Finder}
+  Shortest -> Policy [style=dashed, arrowhead=empty, label=" realizes"]
+  Covered -> Policy [style=dashed, arrowhead=empty, label=" realizes"]
+  Finder -> Policy [style=dashed, arrowhead=vee, label=" receives"]
+}

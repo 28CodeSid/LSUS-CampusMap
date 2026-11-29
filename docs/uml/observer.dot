@@ -1,0 +1,15 @@
+digraph Observer {
+  graph [rankdir=BT, bgcolor="transparent", pad=0.25, nodesep=0.4, ranksep=0.7]
+  node [shape=record, style=filled, fillcolor="#f5f0fa", color="#584370", fontname="DejaVu Sans"]
+  edge [color="#584370", fontname="DejaVu Sans", fontsize=10]
+  Observer [label="{«interface»\nRouteObserver|+ onRouteChange(change: RouteChange): void}", fillcolor="#e5d7f6"]
+  Event [label="{«record»\nRouteChange|start: Place\ldestination: Place\lstrategyName: String\lroute: Optional\<Route\>\l}"]
+  Map [label="{CampusMapPanel|+ onRouteChange(change: RouteChange): void}"]
+  Directions [label="{DirectionsPanel|+ onRouteChange(change: RouteChange): void}", fillcolor="#fff0cf"]
+  Controller [label="{RouteController|- observers: List\<RouteObserver\>|+ subscribe(observer: RouteObserver): void\l+ unsubscribe(observer: RouteObserver): void\l+ plan(...): RouteChange\l}"]
+  {rank=same; Map; Directions; Controller}
+  Map -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
+  Directions -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
+  Controller -> Observer [arrowhead=vee, label=" notifies 0..*"]
+  Observer -> Event [style=dashed, arrowhead=vee, label=" receives"]
+}
