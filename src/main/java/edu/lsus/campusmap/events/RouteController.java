@@ -11,6 +11,7 @@ import java.util.Objects;
 public final class RouteController {
     private final RouteFinder finder;
     private final List<RouteObserver> observers = new ArrayList<>();
+    private RouteChange latestChange;
 
     public RouteController(RouteFinder finder) {
         this.finder = Objects.requireNonNull(finder);
@@ -20,6 +21,10 @@ public final class RouteController {
         Objects.requireNonNull(observer);
         if (!observers.contains(observer)) {
             observers.add(observer);
+
+            if (latestChange != null) {
+                observer.onRouteChange(latestChange);
+            }
         }
     }
 
@@ -29,6 +34,7 @@ public final class RouteController {
 
     public RouteChange plan(Place start, Place destination, String policyName, RouteStrategy strategy) {
         RouteChange result = new RouteChange(start, destination, policyName, finder.find(start, destination, strategy));
+        latestChange = result;
         for (RouteObserver observer : List.copyOf(observers)) {
             observer.onRouteChange(result);
         }

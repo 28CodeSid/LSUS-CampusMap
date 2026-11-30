@@ -62,6 +62,12 @@ public final class CampusMapTests {
         controller.plan(Place.LIBRARY, Place.UNIVERSITY_CENTER, "covered", new PreferCovered());
         equal(1, first.size());
         equal(2, second.size());
+        List<RouteChange> lateUpdates = new ArrayList<>();
+        RouteObserver lateObserver = lateUpdates::add;
+        controller.subscribe (lateObserver);
+        equal(List.of(second.get(1)),lateUpdates);
+        controller.subscribe (lateObserver);
+        equal(1, lateUpdates.size()); 
     }
 
     private static void checkView() {
