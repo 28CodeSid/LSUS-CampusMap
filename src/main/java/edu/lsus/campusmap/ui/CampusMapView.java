@@ -3,7 +3,7 @@ package edu.lsus.campusmap.ui;
 import edu.lsus.campusmap.events.RouteController;
 import edu.lsus.campusmap.model.CampusGraph;
 import edu.lsus.campusmap.model.Place;
-import edu.lsus.campusmap.routing.PreferCovered;
+import edu.lsus.campusmap.routing.ConfigurableCoverage;
 import edu.lsus.campusmap.routing.RouteFinder;
 import edu.lsus.campusmap.routing.RouteStrategy;
 import edu.lsus.campusmap.routing.ShortestWalking;
@@ -27,7 +27,7 @@ public final class CampusMapView extends JPanel {
     private final JComboBox<Place> end = new JComboBox<>(Place.values());
     private final JComboBox<RoutingOption> policy = new JComboBox<>(new RoutingOption[]{
             new RoutingOption("Shortest walking", new ShortestWalking()),
-            new RoutingOption("Prefer covered paths", new PreferCovered())
+            new RoutingOption("Prefer covered paths", new ConfigurableCoverage(3))
     });
     private final RouteController controller;
     private boolean suppressChanges;
