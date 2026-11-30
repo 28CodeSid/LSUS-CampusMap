@@ -7,6 +7,7 @@ import edu.lsus.campusmap.model.CampusGraph;
 import edu.lsus.campusmap.model.Place;
 import edu.lsus.campusmap.model.Route;
 import edu.lsus.campusmap.routing.PreferCovered;
+import edu.lsus.campusmap.routing.ConfigurableCoverage;
 import edu.lsus.campusmap.routing.RouteFinder;
 import edu.lsus.campusmap.routing.ShortestWalking;
 import edu.lsus.campusmap.ui.CampusMapView;
@@ -41,6 +42,10 @@ public final class CampusMapTests {
         equal(List.of(Place.LIBRARY, Place.BUSINESS, Place.UNIVERSITY_CENTER), covered.stops());
         equal(215L, covered.totalMeters());
         equal(215L, covered.coveredMeters());
+        equal(155L, finder.find(Place.LIBRARY,Place.UNIVERSITY_CENTER,
+                new ConfigurableCoverage(1)).orElseThrow().totalMeters());
+        equal(215L, finder.find(Place.LIBRARY, Place.UNIVERSITY_CENTER,
+                new ConfigurableCoverage(3)).orElseThrow().totalMeters());
         equal(List.of(Place.LIBRARY), finder.find(Place.LIBRARY, Place.LIBRARY, new ShortestWalking())
                 .orElseThrow().stops());
         equal(true, new RouteFinder(new CampusGraph(List.of()))
@@ -67,7 +72,7 @@ public final class CampusMapTests {
         controller.subscribe (lateObserver);
         equal(List.of(second.get(1)),lateUpdates);
         controller.subscribe (lateObserver);
-        equal(1, lateUpdates.size()); 
+        equal(1, lateUpdates.size());
     }
 
     private static void checkView() {
