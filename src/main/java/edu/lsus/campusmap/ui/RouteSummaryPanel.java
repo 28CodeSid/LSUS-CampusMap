@@ -23,6 +23,9 @@ final class RouteSummaryPanel extends JPanel implements RouteObserver {
     @Override
     public void onRouteChange(RouteChange change) {
         summary.setText(change.route().map(route -> {
+            if (route.legs().isEmpty()) {
+                return "You are already at your destination.";
+            }
             int stops = route.legs().size();
             long uncoveredMeters = route.totalMeters() - route.coveredMeters();
             return stops + (stops == 1 ? " stop" : " stops") + " · " + uncoveredMeters + " m modeled uncovered";
