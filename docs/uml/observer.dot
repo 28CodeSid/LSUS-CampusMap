@@ -6,10 +6,12 @@ digraph Observer {
   Event [label="{«record»\nRouteChange|start: Place\ldestination: Place\lstrategyName: String\lroute: Optional\<Route\>\l}"]
   Map [label="{CampusMapPanel|+ onRouteChange(change: RouteChange): void}"]
   Directions [label="{DirectionsPanel|+ onRouteChange(change: RouteChange): void}", fillcolor="#fff0cf"]
+  Summary [label="{RouteSummaryPanel|+ onRouteChange(change: RouteChange): void}", fillcolor="#fff0cf"]
   Controller [label="{RouteController|- observers: List\<RouteObserver\>\l- latestChange: RouteChange\l|+ subscribe(observer: RouteObserver): void\l+ unsubscribe(observer: RouteObserver): void\l+ plan(...): RouteChange\l}"]
-  {rank=same; Map; Directions; Controller}
+  {rank=same; Map; Directions; Summary; Controller}
   Map -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
   Directions -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
+  Summary -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
   Controller -> Observer [arrowhead=vee, label=" notifies 0..*"]
   Observer -> Event [style=dashed, arrowhead=vee, label=" receives"]
 }

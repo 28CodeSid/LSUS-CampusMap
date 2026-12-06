@@ -14,6 +14,7 @@ import edu.lsus.campusmap.ui.CampusMapView;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import java.awt.Component;
@@ -91,10 +92,14 @@ equal(40L, tieWinner.totalMeters());
 
         JTextArea directions = (JTextArea) find(view, component -> component instanceof JTextArea);
         equal(true, directions.getText().contains("155 m"));
+        JLabel summary = (JLabel) find(view, component -> component instanceof JLabel label
+                && "Route summary".equals(label.getAccessibleContext().getAccessibleName()));
+        equal("2 stops · 155 m modeled uncovered", summary.getText());
         JComboBox<?> policy = (JComboBox<?>) find(view, component -> component instanceof JComboBox<?> combo
                 && combo.getItemCount() == 2);
         policy.setSelectedIndex(1);
         equal(true, directions.getText().contains("215 m"));
+        equal("2 stops · 0 m modeled uncovered", summary.getText());
         ((JButton) find(view, component -> component instanceof JButton button && button.getText().equals("Swap")))
                 .doClick(0);
         equal(true, directions.getText().contains("Start at University Center."));
