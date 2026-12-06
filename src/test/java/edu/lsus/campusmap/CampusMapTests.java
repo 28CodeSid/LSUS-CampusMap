@@ -1,5 +1,5 @@
 package edu.lsus.campusmap;
-
+import edu.lsus.campusmap.model.Walkway;
 import edu.lsus.campusmap.events.RouteChange;
 import edu.lsus.campusmap.events.RouteController;
 import edu.lsus.campusmap.events.RouteObserver;
@@ -50,6 +50,15 @@ public final class CampusMapTests {
                 .orElseThrow().stops());
         equal(true, new RouteFinder(new CampusGraph(List.of()))
                 .find(Place.LIBRARY, Place.UNIVERSITY_CENTER, new ShortestWalking()).isEmpty());
+RouteFinder tieFinder = new RouteFinder(new CampusGraph(List.of(
+        new Walkway(Place.LIBRARY, Place.BRONSON, 30, false),
+        new Walkway(Place.BRONSON, Place.UNIVERSITY_CENTER, 10, true),
+        new Walkway(Place.LIBRARY, Place.BUSINESS, 50, true),
+        new Walkway(Place.BUSINESS, Place.UNIVERSITY_CENTER, 50, true)
+)));
+Route tieWinner = tieFinder.find(Place.LIBRARY, Place.UNIVERSITY_CENTER,
+        new ConfigurableCoverage(3)).orElseThrow();
+equal(40L, tieWinner.totalMeters());
     }
 
     private static void checkObservers() {
