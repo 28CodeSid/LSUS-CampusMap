@@ -26,16 +26,19 @@ public final class RouteFinder {
         Objects.requireNonNull(start);
         Objects.requireNonNull(destination);
         Objects.requireNonNull(strategy);
-        Map<Place, Long> costs = new EnumMap<>(Place.class);
+        Comparator<Visit> order = Comparator.comparingLong(Visit::cost)
+                .thenComparingLong(Visit::meters)
+                .thenComparing(Visit::place);
+        Map<Place, Visit> bestVisits = new EnumMap<>(Place.class);
         Map<Place, Walkway> previous = new EnumMap<>(Place.class);
-        PriorityQueue<Visit> pending = new PriorityQueue<>(Comparator
-                .comparingLong(Visit::cost).thenComparing(Visit::place));
-        costs.put(start, 0L);
-        pending.add(new Visit(start, 0));
+        PriorityQueue<Visit> pending = new PriorityQueue<>(order);
+        Visit initial = new Visit(start, 0, 0);
+        bestVisits.put(start, initial);
+        pending.add(initial);
 
         while (!pending.isEmpty()) {
             Visit visit = pending.remove();
-            if (visit.cost() != costs.get(visit.place())) {
+            if (!visit.equals(bestVisits.get(visit.place()))) {
                 continue;
             }
             if (visit.place() == destination) {
@@ -46,12 +49,13 @@ public final class RouteFinder {
                 if (cost <= 0) {
                     throw new IllegalArgumentException("Routing strategies must assign positive costs.");
                 }
-                long candidate = Math.addExact(visit.cost(), cost);
                 Place next = edge.otherEnd(visit.place());
-                if (candidate < costs.getOrDefault(next, Long.MAX_VALUE)) {
-                    costs.put(next, candidate);
+                Visit candidate = new Visit(next, Math.addExact(visit.cost(), cost), visit.meters() + edge.meters());
+                Visit best = bestVisits.get(next);
+                if (best == null || order.compare(candidate, best) < 0) {
+                    bestVisits.put(next, candidate);
                     previous.put(next, edge);
-                    pending.add(new Visit(next, candidate));
+                    pending.add(candidate);
                 }
             }
         }
@@ -69,5 +73,5 @@ public final class RouteFinder {
         return new Route(start, legs);
     }
 
-    private record Visit(Place place, long cost) {}
+    private record Visit(Place place, long cost, long meters) {}
 }

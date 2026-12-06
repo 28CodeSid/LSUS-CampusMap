@@ -38,6 +38,7 @@ public final class CampusMapView extends JPanel {
         controller = new RouteController(new RouteFinder(graph));
         CampusMapPanel map = new CampusMapPanel(graph, this::chooseOnMap);
         DirectionsPanel directions = new DirectionsPanel();
+        RouteSummaryPanel summary = new RouteSummaryPanel();
         controller.subscribe(map);
         controller.subscribe(directions);
         start.setSelectedItem(Place.LIBRARY);
@@ -50,7 +51,10 @@ public final class CampusMapView extends JPanel {
         JPanel middle = new JPanel(new BorderLayout(1, 0));
         middle.setBackground(new Color(222, 217, 208));
         middle.add(map, BorderLayout.CENTER);
-        middle.add(directions, BorderLayout.EAST);
+        JPanel routeDetails = new JPanel(new BorderLayout());
+        routeDetails.add(directions, BorderLayout.CENTER);
+        routeDetails.add(summary, BorderLayout.SOUTH);
+        middle.add(routeDetails, BorderLayout.EAST);
         add(middle, BorderLayout.CENTER);
 
         JLabel footer = new JLabel("  Class project • Distances and walkway coverage are modeled examples.");
@@ -59,6 +63,7 @@ public final class CampusMapView extends JPanel {
         footer.setBorder(BorderFactory.createEmptyBorder(9, 12, 9, 12));
         add(footer, BorderLayout.SOUTH);
         refreshRoute();
+        controller.subscribe(summary);
     }
 
     private JPanel buildHeader() {

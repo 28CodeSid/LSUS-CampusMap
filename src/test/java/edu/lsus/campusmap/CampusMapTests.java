@@ -1,5 +1,5 @@
 package edu.lsus.campusmap;
-
+import edu.lsus.campusmap.model.Walkway;
 import edu.lsus.campusmap.events.RouteChange;
 import edu.lsus.campusmap.events.RouteController;
 import edu.lsus.campusmap.events.RouteObserver;
@@ -14,6 +14,7 @@ import edu.lsus.campusmap.ui.CampusMapView;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import java.awt.Component;
@@ -50,6 +51,15 @@ public final class CampusMapTests {
                 .orElseThrow().stops());
         equal(true, new RouteFinder(new CampusGraph(List.of()))
                 .find(Place.LIBRARY, Place.UNIVERSITY_CENTER, new ShortestWalking()).isEmpty());
+RouteFinder tieFinder = new RouteFinder(new CampusGraph(List.of(
+        new Walkway(Place.LIBRARY, Place.BRONSON, 30, false),
+        new Walkway(Place.BRONSON, Place.UNIVERSITY_CENTER, 10, true),
+        new Walkway(Place.LIBRARY, Place.BUSINESS, 50, true),
+        new Walkway(Place.BUSINESS, Place.UNIVERSITY_CENTER, 50, true)
+)));
+Route tieWinner = tieFinder.find(Place.LIBRARY, Place.UNIVERSITY_CENTER,
+        new ConfigurableCoverage(3)).orElseThrow();
+equal(40L, tieWinner.totalMeters());
     }
 
     private static void checkObservers() {
@@ -82,10 +92,14 @@ public final class CampusMapTests {
 
         JTextArea directions = (JTextArea) find(view, component -> component instanceof JTextArea);
         equal(true, directions.getText().contains("155 m"));
+        JLabel summary = (JLabel) find(view, component -> component instanceof JLabel label
+                && "Route summary".equals(label.getAccessibleContext().getAccessibleName()));
+        equal("2 stops · 155 m modeled uncovered", summary.getText());
         JComboBox<?> policy = (JComboBox<?>) find(view, component -> component instanceof JComboBox<?> combo
                 && combo.getItemCount() == 2);
         policy.setSelectedIndex(1);
         equal(true, directions.getText().contains("215 m"));
+        equal("2 stops · 0 m modeled uncovered", summary.getText());
         ((JButton) find(view, component -> component instanceof JButton button && button.getText().equals("Swap")))
                 .doClick(0);
         equal(true, directions.getText().contains("Start at University Center."));

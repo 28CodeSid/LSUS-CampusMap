@@ -10,6 +10,7 @@ digraph Overall {
   Network [label="{CampusGraph|neighbors(place): List\<Walkway\>}"]
   Map [label="CampusMapPanel"]
   Directions [label="DirectionsPanel", fillcolor="#fff0cf"]
+  Summary [label="RouteSummaryPanel", fillcolor="#fff0cf"]
   View -> Controller [arrowhead=vee, label=" plans through"]
   Controller -> Finder [arrowhead=vee, label=" delegates"]
   Controller -> Observer [arrowhead=vee, label=" notifies"]
@@ -17,4 +18,5 @@ digraph Overall {
   Finder -> Network [arrowhead=vee, label=" searches"]
   Map -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
   Directions -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
+  Summary -> Observer [style=dashed, arrowhead=empty, label=" realizes"]
 }

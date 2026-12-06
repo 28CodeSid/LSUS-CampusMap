@@ -1,17 +1,16 @@
-# Team roles and extension points
+# Design patterns and contributions
 
-These are proposed roles for the group. The starter commits are AI-assisted and use assistant authorship. Review the starter together and make actual code contributions from your own GitHub accounts. Follow your course policy on AI-assisted work.
-
-| Person | Pattern to own | Extension in their teammate’s pattern |
+| Student | Pattern responsibility | Extension |
 | --- | --- | --- |
-| Siddhant / @28CodeSid | Strategy. Define and maintain the `RouteStrategy` cost contract, baseline distance strategy, and Strategy UML. | Observer. Design and implement improvements to `DirectionsPanel` using `RouteObserver`. |
-| @prashantbaniya2 | Observer. Define and maintain `RouteObserver`, the publisher, its baseline map subscriber, and Observer UML. | Strategy. Design and implement improvements to `PreferCovered` using `RouteStrategy`. |
+| Siddhant Upadhayay (`28CodeSid`) | Strategy. Added and ran a regression test for equal-cost routes with different walking distances. | Observer. Added an arrival message to `RouteSummaryPanel` when both landmarks are the same. [Pull request #2](https://github.com/28CodeSid/LSUS-CampusMap/pull/2) |
+| Prashant Baniya (`prashantbaniya2`) | Observer. Updated `RouteController` so late subscribers receive the latest route, checked duplicate subscriptions, and updated the UML. | Added and tested `ConfigurableCoverage` through the existing `RouteStrategy` interface. [Merged pull request #1](https://github.com/28CodeSid/LSUS-CampusMap/pull/1) |
 
-The reference app includes both extensions. For an independent contribution, Sid could design tie handling for the baseline route search and add an alternate directions view by implementing `RouteObserver`. The teammate could design an additional observer event or notification behavior in the owned pattern and add a separately configurable policy that implements `RouteStrategy`. Agree on interface changes on the owner’s branch before building an extension. Register new implementations in `CampusMapView`.
+The starter and final review changes were prepared with Codex. The Git history records Prashant's changes in PR #1.
 
-An Observer extension can subscribe through `RouteController.subscribe()` and consume `RouteChange`. A Strategy extension supplies a positive per-walkway cost through `RouteStrategy.cost()`, which the view passes to the existing route finder. The extension classes can use these contracts directly.
+## Extension points
 
-| Student | Pattern work and PR link | Extension work and PR link |
-| --- | --- | --- |
-| Siddhant | Fill in when contributed | Fill in when contributed |
-| @prashantbaniya2 | Fill in when contributed | Fill in when contributed |
+**Strategy.** The UI passes `ConfigurableCoverage` into the existing `RouteFinder.find(..., RouteStrategy)` call. The coverage extension uses the same cost contract as the existing policies. It plugs into the UI without editing those policies or the search implementation. The separate tie-breaking change orders paths first by total cost and then by total distance.
+
+**Observer.** `RouteSummaryPanel` implements `RouteObserver` and subscribes through `RouteController.subscribe()`. It reads the event's route to show stops and uncovered distance. Stops include the destination and exclude the starting landmark. Only the UI wiring registers and places the new panel. The controller and original observers need no changes to accommodate it.
+
+[Strategy UML](uml/strategy.svg) · [Observer UML](uml/observer.svg) · [Overall UML](uml/overall.svg)

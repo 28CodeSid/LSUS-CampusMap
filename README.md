@@ -1,7 +1,6 @@
 # LSUS Campus Map
 
-
-An interactive Java Swing map for choosing two LSUS landmarks and comparing sample walking routes. Select buildings from the menus or click two map pins in order. The app updates the route highlight and step-by-step directions together.
+Students who are unfamiliar with LSUS can use this Java Swing project to see how modeled routes connect campus buildings. Choose two landmarks and compare a short walk with a route that favors covered walkways. The map highlights the selected route and updates the directions and route summary together.
 
 ![App showing the shortest modeled path to University Center](docs/map-preview.png)
 
@@ -23,8 +22,8 @@ bash scripts/run.sh test   # routing, Observer and UI interaction checks
 
 ## Design
 
-- **Strategy.** `RouteFinder` receives a `RouteStrategy`. `ShortestWalking` uses distance as cost. `PreferCovered` applies triple cost to an uncovered link, so a longer route can win if the modeled route has more coverage.
-- **Observer.** `RouteController` publishes a `RouteChange` after each request. `CampusMapPanel` redraws the map. `DirectionsPanel` updates the text. Both implement `RouteObserver` and subscribe independently.
-- **Integration.** `CampusMapView` wires the app together. Switching the route strategy reruns the same search and broadcasts one result to both views.
+- **Strategy.** `RouteFinder` receives a `RouteStrategy`. `ShortestWalking` uses distance as cost. The app's covered-path option uses `ConfigurableCoverage(3)` to triple the cost of uncovered links. Equal-cost routes favor the shorter walking distance.
+- **Observer.** `RouteController` publishes a `RouteChange` after each request and sends the latest result to newly registered observers. `CampusMapPanel`, `DirectionsPanel`, and `RouteSummaryPanel` subscribe independently through `RouteObserver`.
+- **Integration.** `CampusMapView` supplies the selected strategy and registers the observers. Switching a strategy reruns the search and sends the result to all three views.
 
 [Strategy UML](docs/uml/strategy.svg) · [Observer UML](docs/uml/observer.svg) · [Overall UML](docs/uml/overall.svg) · [Team roles and extensions](docs/contributions.md) · [In-class demo](docs/demo.md) · [GitHub setup](docs/github.md)
